@@ -2746,5 +2746,16 @@
     "source_name": "NVIDIA Newsroom · CNBC",
     "source_url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
     "source_url_secondary": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+  },
+  {
+    "tag": "ריבית ואינפלציה באירופה",
+    "kind": "macro",
+    "date": "17 בדצמבר 2026",
+    "title": "ה־ECB העלה את שלוש הריביות; תחזית האינפלציה עודכנה כלפי מעלה",
+    "body": "בהחלטת 17 בדצמבר, הבנק המרכזי האירופי העלה את שלוש הריביות המרכזיות ב־0.25 נקודת אחוז: ריבית הפיקדונות ל־2.75%, ריבית המימון הראשי ל־2.90% וריבית האשראי השולי ל־3.15%, החל ב־23 בדצמבר. ה־ECB העלה את תחזית האינפלציה שלו ל־3.1% הן ב־2026 והן ב־2027, וקשר זאת לזעזוע אנרגיה מתמשך; תחזית הצמיחה היא 1.1% ב־2026 ו־1.4% ב־2027. הבנק מציין שסיכון הצמיחה נותר כלפי מטה, בעוד שסיכוני האינפלציה עודם נוטים כלפי מעלה אך נעשו מאוזנים יותר. הוא הדגיש שהחלטות הריבית יישארו תלויות בנתונים ושאינו מתחייב למסלול מסוים.\n\nקריאת שוק: הריבית הגבוהה מהדקת את תנאי המימון בניסיון למנוע מעלויות האנרגיה להתפשט למחירים; תחזית הצמיחה המתונה משאירה סיכון לפגיעה בביקוש. זו קריאת מדיניות, לא התחייבות להעלאה נוספת או תחזית לתגובת נכסים.",
+    "source_name": "ECB · Reuters · AP",
+    "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "source_url_secondary": "https://live.euronext.com/en/financial-news/ecb-raises-rates-and-opens-door-further-hike-inflation-rises",
+    "source_url_tertiary": "https://apnews.com/article/europe-economy-interest-rates-inflation-59351b1c2d7fcb6d5c946516bd9c9164"
   }
-    ]
+]
