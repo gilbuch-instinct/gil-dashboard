@@ -426,7 +426,8 @@ async function tryLiveQuotes(){
       const ext = x.ExtendedMktQuote;
       if(ext && String(ext.type||'').indexOf('PRE') === 0){
         const epx = num(ext.last), ech = num(ext.change_pct);
-        if(epx != null) state.pre[q.id] = {px:epx, ch:ech};
+        const preSampledAt = Date.parse(String(ext.last_time||'').replace(/([+-]\d{2})(\d{2})$/,'$1:$2'));
+        if(epx != null && isCurrentUsPremarketSample(preSampledAt)) state.pre[q.id] = {px:epx, ch:ech, sampledAt:preSampledAt};
       }
       ok++;
     }
@@ -459,6 +460,21 @@ function quoteSampleLabel(d){
   const stamp=new Date(d.sampledAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
   return source+' · '+stamp+' ישראל · דגימה, לא זמן אמת';
 }
+function currentUsPremarketParts(ms){
+  const fmt = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const out = {};
+  for(const part of fmt.formatToParts(new Date(ms))) if(part.type!=='literal') out[part.type]=part.value;
+  return out;
+}
+function isCurrentUsPremarketSample(sampledAt, nowMs=Date.now()){
+  if(!Number.isFinite(sampledAt) || sampledAt<=0 || sampledAt>nowMs) return false;
+  const sample = currentUsPremarketParts(sampledAt), now = currentUsPremarketParts(nowMs);
+  if(sample.year!==now.year || sample.month!==now.month || sample.day!==now.day || sample.weekday!==now.weekday) return false;
+  if(!['Mon','Tue','Wed','Thu','Fri'].includes(sample.weekday)) return false;
+  const sampleMinutes = Number(sample.hour)*60 + Number(sample.minute);
+  const nowMinutes = Number(now.hour)*60 + Number(now.minute);
+  return sampleMinutes>=240 && sampleMinutes<570 && nowMinutes>=240 && nowMinutes<570;
+}
 function renderQuotes(){
   const g = document.getElementById('quoteGrid');
   let html = '';
@@ -472,7 +488,7 @@ function renderQuotes(){
     html += '<div class="card qcard"><div class="sym">'+q.id+'</div><div class="nm">'+q.nm+'</div>'
       + '<div class="px">'+fmtPx(d.px, q)+'</div>'
       + (isTreasury ? '<div class="snapdate stale">'+esc(treasurySampleLabel(d))+'</div>' : '<div class="ch '+cc+'">'+arrow+' '+chTxt(d.ch)+'</div>')
-      + (state.pre[q.id] ? '<div class="premkt">מסחר מוקדם · <b>'+fmtPx(state.pre[q.id].px,q)+'</b> '
+      + (state.pre[q.id] && isCurrentUsPremarketSample(state.pre[q.id].sampledAt) ? '<div class="premkt">מסחר מוקדם · <b>'+fmtPx(state.pre[q.id].px,q)+'</b> '
         + '<span class="'+chClass(state.pre[q.id].ch)+'">'+chTxt(state.pre[q.id].ch)+'</span></div>' : '')
       + (!d.live && d.d ? '<div class="snapdate">'+(q.id==='IL10Y'?'שער לפי המקור '+d.d+' · שוק בין־בנקאי (OTC), לא סגירה רשמית':'סגירה '+d.d)+'</div>' : '')
       + '<div class="snapdate">'+esc(quoteSampleLabel(d))+'</div>'
